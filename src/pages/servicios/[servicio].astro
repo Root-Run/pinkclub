@@ -1,0 +1,13 @@
+---
+import Base from '../../layouts/Base.astro';
+import { SERVICIOS } from '../../lib/rutas';
+import { pagina } from '../../lib/schema';
+
+export const getStaticPaths = () => SERVICIOS.map((s) => ({ params: { servicio: s.slug }, props: s }));
+const { slug, nombre, h1, descripcion } = Astro.props;
+const ruta = `/servicios/${slug}`;
+---
+<Base titulo={`${h1} | Pink Club Studio`} {descripcion} ruta={[{ nombre, ruta }]} esquemas={[pagina('Service', h1, ruta)]}>
+  <h1 class="text-3xl font-semibold mb-4">{h1}</h1>
+  <p>«Qué incluye, para quién y cómo se contrata: por redactar con el cliente»</p>
+</Base>

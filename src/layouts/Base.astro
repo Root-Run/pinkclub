@@ -1,0 +1,54 @@
+---
+import '../styles/global.css';
+import { EMPRESA, telHref, telefonoVisible, correoHref, urlBase } from '../lib/empresa';
+import { migas } from '../lib/schema';
+import { NAVEGACION } from '../lib/rutas';
+
+interface Props {
+  titulo: string;
+  descripcion: string;
+  /** Pasos de la miga de pan sin la portada, p. ej. [{ nombre: 'Branding', ruta: '/servicios/branding' }]. */
+  ruta?: { nombre: string; ruta: string }[];
+  /** JSON-LD propio de la página. Los null se omiten. */
+  esquemas?: (object | null)[];
+}
+const { titulo, descripcion, ruta = [], esquemas = [] } = Astro.props;
+const base = urlBase();
+const canonico = base ? `${base}${Astro.url.pathname.replace(/\/$/, '')}` : null;
+const jsonld = [
+  ...esquemas,
+  base && ruta.length ? migas(base, [{ nombre: 'Inicio', ruta: '' }, ...ruta]) : null,
+].filter(Boolean);
+---
+<!doctype html>
+<html lang="es-MX">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titulo}</title>
+    <meta name="description" content={descripcion} />
+    {canonico && <link rel="canonical" href={canonico} />}
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    {jsonld.map((j) => <script type="application/ld+json" set:html={JSON.stringify(j)} />)}
+  </head>
+  <body class="min-h-dvh flex flex-col">
+    <header class="border-b border-pastel">
+      <nav class="mx-auto max-w-5xl flex flex-wrap gap-x-6 gap-y-2 p-4" aria-label="Principal">
+        <a href="/" class="font-titulos font-semibold">{EMPRESA.nombre}</a>
+        {NAVEGACION.map((n) => <a href={n.ruta} aria-current={Astro.url.pathname === n.ruta ? 'page' : undefined}>{n.nombre}</a>)}
+      </nav>
+    </header>
+    <main class="mx-auto max-w-5xl w-full flex-1 p-4">
+      <slot />
+    </main>
+    <footer class="bg-suave text-sm">
+      <div class="mx-auto max-w-5xl p-4 grid gap-1">
+        <p>{EMPRESA.nombre} · {EMPRESA.ciudad}, {EMPRESA.estado}</p>
+        {EMPRESA.telefono && <p><a href={telHref(EMPRESA.telefono)}>{telefonoVisible(EMPRESA.telefono)}</a></p>}
+        {EMPRESA.correo && <p><a href={correoHref(EMPRESA.correo)}>{EMPRESA.correo}</a></p>}
+        <p>{EMPRESA.horarioVisible}</p>
+        <p><a href="/aviso-de-privacidad">Aviso de privacidad</a></p>
+      </div>
+    </footer>
+  </body>
+</html>

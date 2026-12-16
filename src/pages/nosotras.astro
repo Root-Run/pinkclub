@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro';
+import { pagina } from '../lib/schema';
+---
+<Base
+  titulo="Nosotras | Pink Club Studio"
+  descripcion="Quiénes somos en Pink Club Studio, estudio creativo en Veracruz."
+  ruta={[{ nombre: 'Nosotras', ruta: '/nosotras' }]}
+  esquemas={[pagina('AboutPage', 'Nosotras', '/nosotras')]}
+>
+  <h1 class="text-3xl font-semibold mb-4">Nosotras</h1>
+  <p>«Historia, equipo y forma de trabajo: por redactar con el cliente»</p>
+</Base>

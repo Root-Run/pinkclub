@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro';
+import { pagina } from '../lib/schema';
+---
+<Base
+  titulo="Portafolio | Pink Club Studio"
+  descripcion="Casos de branding, contenido y fotografía de Pink Club Studio."
+  ruta={[{ nombre: 'Portafolio', ruta: '/portafolio' }]}
+  esquemas={[pagina('CollectionPage', 'Portafolio', '/portafolio')]}
+>
+  <h1 class="text-3xl font-semibold mb-4">Portafolio</h1>
+  <p>«Un caso por página en /portafolio/&lt;caso&gt;: el número se fija con el material del cliente»</p>
+</Base>

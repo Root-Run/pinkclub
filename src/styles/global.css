@@ -1,0 +1,21 @@
+@import "tailwindcss";
+
+/* Paleta de recursos/paleta.md del expediente: ESTIMADA sobre un PNG del logotipo.
+   Confirmar con el vector antes de fijarla en DESIGN.md §2. */
+@theme {
+  --color-marca: #e8285a;   /* solo texto grande; nunca sobre pastel */
+  --color-texto-rosa: #c2184b;
+  --color-pastel: #f8c8d4;  /* solo fondo */
+  --color-suave: #fdecf1;
+  --color-tinta: #141414;
+  --color-gris: #5c5c5c;
+  --font-titulos: "Poppins", system-ui, sans-serif;
+  --font-cuerpo: "Inter", system-ui, sans-serif;
+}
+
+body {
+  color: var(--color-tinta);
+  font-family: var(--font-cuerpo);
+}
+h1, h2 { font-family: var(--font-titulos); }
+a { color: var(--color-texto-rosa); }

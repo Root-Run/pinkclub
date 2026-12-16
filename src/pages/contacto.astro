@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import { EMPRESA, telHref, telefonoVisible, correoHref } from '../lib/empresa';
+import { pagina } from '../lib/schema';
+---
+<Base
+  titulo="Contacto | Pink Club Studio"
+  descripcion={`Contacta a Pink Club Studio en ${EMPRESA.ciudad}. ${EMPRESA.horarioVisible}.`}
+  ruta={[{ nombre: 'Contacto', ruta: '/contacto' }]}
+  esquemas={[pagina('ContactPage', 'Contacto', '/contacto')]}
+>
+  <h1 class="text-3xl font-semibold mb-4">Contacto</h1>
+  <dl class="grid gap-2">
+    {EMPRESA.telefono && <><dt class="font-semibold">Teléfono</dt><dd><a href={telHref(EMPRESA.telefono)}>{telefonoVisible(EMPRESA.telefono)}</a></dd></>}
+    {EMPRESA.correo && <><dt class="font-semibold">Correo</dt><dd><a href={correoHref(EMPRESA.correo)}>{EMPRESA.correo}</a></dd></>}
+    <dt class="font-semibold">Horario</dt><dd>{EMPRESA.horarioVisible}</dd>
+    <dt class="font-semibold">Dónde</dt><dd>{EMPRESA.zonas.join(' y ')}; branding y contenido a distancia en todo México</dd>
+  </dl>
+</Base>

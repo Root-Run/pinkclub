@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+import { SERVICIOS } from '../lib/rutas';
+import { grafo } from '../lib/schema';
+---
+<Base
+  titulo="Pink Club Studio | Estudio creativo en Veracruz"
+  descripcion="Estudio creativo de branding, contenido para redes y fotografía para marcas femeninas, en Veracruz y para todo México."
+  esquemas={[grafo()]}
+>
+  <h1 class="text-4xl font-semibold mb-6">Estudio creativo de branding y contenido para marcas femeninas en Veracruz</h1>
+  <ul class="grid gap-4 sm:grid-cols-3">
+    {SERVICIOS.map((s) => (
+      <li class="bg-suave p-4">
+        <h2 class="font-semibold"><a href={`/servicios/${s.slug}`}>{s.h1}</a></h2>
+        <p class="text-gris">{s.descripcion}</p>
+      </li>
+    ))}
+  </ul>
+</Base>

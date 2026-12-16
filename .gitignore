@@ -1,0 +1,36 @@
+# Documentación interna y material del cliente
+/docs
+
+# Credenciales. Todas las variantes: el framework lee .env.local por convención
+# y ahí es donde acaban.
+.env
+.env.*
+!.env.example
+
+# Dependencias
+/node_modules
+
+# Astro
+/dist
+/.astro
+
+# Vercel
+.vercel
+
+# Playwright
+/test-results
+/playwright-report
+/playwright/.cache
+
+# Claude Code — las skills SÍ se versionan. Fuera queda el rastro de sesión,
+# que contiene material del cliente.
+/.claude/projects
+/.claude/memory
+/.claude/todos
+/.claude/shell-snapshots
+/.claude/statsig
+/.claude/settings.local.json
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
